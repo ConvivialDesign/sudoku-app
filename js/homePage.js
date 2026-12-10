@@ -43,7 +43,8 @@ document.addEventListener("DOMContentLoaded", () => {
 function handleHomepageDailyCompletion(event) {
   const {
     solveTime,
-    mistakes
+    mistakes,
+    isFirstCompletion
   } = event.detail || {};
 
   const today = getTodayKey();
@@ -60,6 +61,7 @@ function handleHomepageDailyCompletion(event) {
     getDailyStreak();
 
   // GA4: Daily Challenge completed
+  if (isFirstCompletion) {
     trackEvent("daily_challenge_complete", {
       difficulty: DEFAULT_DAILY_DIFFICULTY,
       game_type: "daily",
@@ -67,6 +69,7 @@ function handleHomepageDailyCompletion(event) {
       mistakes: mistakes || 0,
       streak: streak.currentStreak || 0
     });
+  }
 
   celebrateCompletedBoard();
 

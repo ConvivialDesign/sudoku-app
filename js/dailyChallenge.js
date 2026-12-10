@@ -138,7 +138,8 @@ export function completeDailyChallenge(solveTime, mistakes) {
         detail: {
           challengeDate: today,
           solveTime,
-          mistakes
+          mistakes,
+          isFirstCompletion: !wasAlreadyCompleted
         }
       }
     )
