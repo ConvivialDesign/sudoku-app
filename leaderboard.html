@@ -17,6 +17,9 @@
     href="https://sudokudailyplay.com/leaderboard.html"
   >
 
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://irqactaqwpbduyqfttou.supabase.co" crossorigin>
+
   <!-- Main stylesheet -->
   <link rel="stylesheet" href="/style.css">
 
@@ -221,28 +224,10 @@
         section with real Supabase results.
       -->
 
-      <div
-        id="leaderboard-results"
-        class="leaderboard-results"
-      >
-
-        <div class="leaderboard-empty">
-
-          <span class="leaderboard-empty-icon">
-            🏆
-          </span>
-
-          <strong>
-            The leaderboard is just getting started.
-          </strong>
-
-          <p>
-            Complete today's challenge to become one of
-            the first players on the board.
-          </p>
-
-        </div>
-
+      <div id="leaderboard-results" class="leaderboard-results">
+        <p class="leaderboard-empty" role="status">
+          Loading today’s scores…
+        </p>
       </div>
 
     </section>

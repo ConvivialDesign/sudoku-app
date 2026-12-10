@@ -1178,9 +1178,16 @@ function createNumberPad() {
 
   for (let n = 1; n <= 9; n++) {
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.textContent = n;
     btn.classList.add('num-btn');
     btn.dataset.value = n;
+
+    btn.addEventListener('pointerdown', (event) => {
+      if (event.pointerType === 'touch') {
+        event.preventDefault();
+      }
+    });
 
     btn.addEventListener('click', () => {
       if (btn.classList.contains('used-up')) return;
@@ -1325,6 +1332,7 @@ function createBoard() {
       cell.type = "text";
       cell.maxLength = 1;
       cell.classList.add("cell");
+      cell.style.pointerEvents = "none";
       
       cell.setAttribute("aria-label", `Row ${r + 1}, Column ${c + 1}`);
 
@@ -1333,7 +1341,7 @@ function createBoard() {
 	cell.dataset.row = String(r);
 	cell.dataset.col = String(c);
 
-  cell.addEventListener("pointerdown", (event) => {
+  cellContainer.addEventListener("pointerdown", (event) => {
   event.preventDefault();
 
   if (isPaused) return;
